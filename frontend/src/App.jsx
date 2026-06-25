@@ -215,41 +215,40 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col pb-8">
+    <div className="app-container">
       {/* Header */}
-      <header className="border-b border-[rgba(255,123,0,0.15)] bg-[#0c0c10]/95 backdrop-blur-md sticky top-0 z-50 py-4 px-6">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
-          <div className="flex items-center gap-3">
-            {/* Pulsing Cyber Scanner Crosshair Icon */}
-            <div className="relative w-8 h-8 flex items-center justify-center border border-[var(--accent-orange)] rounded-sm">
-              <div className="absolute inset-0 border border-dashed border-[var(--accent-orange)] opacity-40 animate-spin"></div>
-              <Activity className="text-[var(--accent-orange)] animate-pulse" size={16} />
+      <header className="app-header">
+        <div className="header-content">
+          <div className="header-brand">
+            <div className="header-logo">
+              <div className="header-logo-spin"></div>
+              <Activity className="header-logo-icon" size={16} />
             </div>
-            <div>
-              <h1 className="text-xl font-black text-white uppercase tracking-widest flex items-center gap-2">
-                RealityCheck <span className="text-[var(--accent-orange)]">Escrow</span>
+            <div className="header-title-wrapper">
+              <h1 className="header-title">
+                RealityCheck <span>Escrow</span>
               </h1>
-              <p className="text-[10px] text-[var(--text-muted)] uppercase tracking-wider font-mono">
+              <p className="header-subtitle">
                 E-Commerce Anti-Scam Protocol • GenLayer AI Consensus
               </p>
             </div>
           </div>
           
-          <div className="flex items-center gap-6">
-            <div className="text-right">
-              <span className="text-[10px] text-[var(--text-muted)] block uppercase font-mono">Escrow Vaults</span>
-              <span className="font-header text-[var(--accent-orange)] font-bold text-lg">
-                {formatGen(contractBalance)} <span className="text-xs text-[var(--text-light)]">GEN</span>
+          <div className="header-stats">
+            <div className="stat-box">
+              <span className="stat-label">Escrow Vaults</span>
+              <span className="stat-value">
+                {formatGen(contractBalance)} <span className="stat-unit">GEN</span>
               </span>
             </div>
             
             {address ? (
-              <div className="bg-[#121217] border border-[var(--color-border)] px-4 py-2 rounded-sm flex items-center gap-2">
+              <div className="wallet-badge">
                 <div className="blink-dot safe"></div>
-                <span className="text-xs font-mono text-[var(--text-light)]">{truncateAddr(address)}</span>
+                <span className="wallet-address">{truncateAddr(address)}</span>
               </div>
             ) : (
-              <button onClick={connectWallet} className="btn-cyber-primary px-4 py-2 text-xs">
+              <button onClick={connectWallet} className="btn-cyber-primary">
                 Connect Wallet
               </button>
             )}
@@ -258,18 +257,18 @@ export default function App() {
       </header>
 
       {/* Main Container */}
-      <main className="max-w-7xl mx-auto p-6 grid grid-cols-1 lg:grid-cols-12 gap-8 flex-grow w-full">
+      <main className="main-content">
         
-        {/* Left column (5 cols) - Setup & Presets */}
-        <section className="lg:col-span-5 flex flex-col gap-6">
+        {/* Left column - Setup & Presets */}
+        <section className="sidebar-col">
           
           {/* Create Escrow */}
-          <div className="cyber-panel p-5">
-            <h2 className="text-sm font-bold mb-4 uppercase flex items-center gap-2 text-[var(--accent-orange)]">
+          <div className="cyber-panel">
+            <h2 className="panel-title">
               <Lock size={16} /> Lock Payment in Escrow
             </h2>
-            <form onSubmit={handleCreateEscrow} className="flex flex-col gap-4">
-              <div>
+            <form onSubmit={handleCreateEscrow} className="panel-form">
+              <div className="form-group">
                 <label>Seller Address (Payout Destination)</label>
                 <input 
                   type="text" 
@@ -280,9 +279,9 @@ export default function App() {
                 />
               </div>
               
-              <div>
+              <div className="form-group">
                 <label>Locked Collateral Amount (GEN)</label>
-                <div className="relative">
+                <div className="input-container">
                   <input 
                     type="text" 
                     value={depositInput} 
@@ -290,14 +289,14 @@ export default function App() {
                     placeholder="10.0" 
                     required
                   />
-                  <span className="absolute right-3 top-2.5 text-xs text-[var(--accent-orange)] font-bold">GEN</span>
+                  <span className="input-unit">GEN</span>
                 </div>
               </div>
 
               <button 
                 type="submit" 
                 disabled={loading || !address} 
-                className="btn-cyber-primary w-full py-3 mt-2 text-sm"
+                className="btn-cyber-primary"
               >
                 {loading ? <RotateCw size={16} className="animate-spin" /> : 'Deploy Locked Escrow'}
               </button>
@@ -305,40 +304,40 @@ export default function App() {
           </div>
 
           {/* Sandbox presets */}
-          <div className="cyber-panel p-5">
-            <h2 className="text-sm font-bold mb-3 uppercase flex items-center gap-2 text-[var(--accent-orange)]">
+          <div className="cyber-panel">
+            <h2 className="panel-title">
               <Scale size={16} /> Forensic Presets (Sandbox)
             </h2>
-            <p className="text-[11px] text-[var(--text-muted)] mb-4">
+            <p className="preset-section-desc">
               Select an expectation/reality dispute profile to test on-chain AI comparisons:
             </p>
-            <div className="flex flex-col gap-3">
+            <div className="preset-list">
               <div onClick={() => loadPreset('exit_scam')} className="preset-card">
-                <div className="flex justify-between items-center mb-1">
-                  <span className="text-xs font-bold text-[var(--accent-yellow)] uppercase">exit rug pull</span>
-                  <span className="text-[9px] text-[var(--scam-red)] uppercase font-bold">REFUND (SCAM)</span>
+                <div className="preset-header">
+                  <span className="preset-title">exit rug pull</span>
+                  <span className="preset-badge scam">REFUND (SCAM)</span>
                 </div>
-                <p className="text-[10px] text-[var(--text-muted)]">
+                <p className="preset-desc">
                   Store page fails to load (404/deleted) + buyer forum post complaining of non-delivery exit scam.
                 </p>
               </div>
 
               <div onClick={() => loadPreset('counterfeit')} className="preset-card">
-                <div className="flex justify-between items-center mb-1">
-                  <span className="text-xs font-bold text-[var(--accent-yellow)] uppercase">Counterfeit Goods</span>
-                  <span className="text-[9px] text-[var(--scam-red)] uppercase font-bold">REFUND (SCAM)</span>
+                <div className="preset-header">
+                  <span className="preset-title">Counterfeit Goods</span>
+                  <span className="preset-badge scam">REFUND (SCAM)</span>
                 </div>
-                <p className="text-[10px] text-[var(--text-muted)]">
+                <p className="preset-desc">
                   Store claims genuine Italian full-grain leather + review confirms cheap PU polyester plastic receipt.
                 </p>
               </div>
 
               <div onClick={() => loadPreset('legit')} className="preset-card">
-                <div className="flex justify-between items-center mb-1">
-                  <span className="text-xs font-bold text-[var(--accent-yellow)] uppercase">Legitimate Product</span>
-                  <span className="text-[9px] text-[var(--safe-green)] uppercase font-bold">RELEASE (SAFE)</span>
+                <div className="preset-header">
+                  <span className="preset-title">Legitimate Product</span>
+                  <span className="preset-badge safe">RELEASE (SAFE)</span>
                 </div>
-                <p className="text-[10px] text-[var(--text-muted)]">
+                <p className="preset-desc">
                   Canvas shoes advertised vs buyer complaining about delay, but shoes are correct.
                 </p>
               </div>
@@ -346,47 +345,48 @@ export default function App() {
           </div>
         </section>
 
-        {/* Right column (7 cols) - Dispute & Forensics Panel */}
-        <section className="lg:col-span-7 flex flex-col gap-6">
+        {/* Right column - Dispute & Forensics Panel */}
+        <section className="workspace-col">
           
           {/* Active Escrows Registry */}
-          <div className="cyber-panel p-5 flex flex-col">
-            <div className="flex justify-between items-center mb-4">
-              <h2 className="text-sm font-bold uppercase text-[var(--accent-orange)] flex items-center gap-2">
+          <div className="cyber-panel">
+            <div className="registry-header">
+              <h2>
                 <Coins size={16} /> Escrow Registry
               </h2>
               <button 
                 onClick={fetchEscrowsState} 
                 disabled={loading || !contractAddress}
-                className="btn-cyber-secondary py-1 px-3 text-[10px] flex items-center gap-1.5"
+                className="btn-cyber-secondary"
+                style={{ padding: '4px 10px', fontSize: '10px' }}
               >
                 <RotateCw size={10} className={loading ? 'animate-spin' : ''} /> Refresh Ledger
               </button>
             </div>
 
             {escrows.length === 0 ? (
-              <div className="py-10 text-center border border-dashed border-[var(--color-border)] rounded-sm">
-                <p className="text-xs text-[var(--text-muted)] italic">No Escrows Deployed</p>
-                <p className="text-[10px] text-[var(--text-muted)] mt-1">Authenticate wallet and deploy an escrow on the left.</p>
+              <div className="registry-empty">
+                <p className="registry-empty-text">No Escrows Deployed</p>
+                <p className="registry-empty-subtext">Authenticate wallet and deploy an escrow on the left.</p>
               </div>
             ) : (
-              <div className="flex flex-col gap-2.5 max-h-[220px] overflow-y-auto pr-1">
+              <div className="registry-list">
                 {escrows.map((e) => (
                   <div 
                     key={e.id}
                     onClick={() => setSelectedEscrowId(e.id)}
-                    className={`p-3 border rounded-sm cursor-pointer docket-row ${
-                      Number(selectedEscrowId) === Number(e.id) ? 'active-row' : ''
+                    className={`registry-item ${
+                      Number(selectedEscrowId) === Number(e.id) ? 'active' : ''
                     }`}
                   >
-                    <div className="flex justify-between items-center mb-1.5">
-                      <span className="font-header text-xs text-[var(--text-light)]">Vault ID #{e.id}</span>
+                    <div className="item-header">
+                      <span className="item-title">Vault ID #{e.id}</span>
                       {getStatusBadge(e.status)}
                     </div>
-                    <div className="flex justify-between text-[10px] text-[var(--text-muted)] font-mono">
+                    <div className="item-details">
                       <span>Buyer: {truncateAddr(e.buyer)}</span>
                       <span>Seller: {truncateAddr(e.seller)}</span>
-                      <span className="text-[var(--accent-orange)] font-bold">{formatGen(e.amount)} GEN</span>
+                      <span className="item-amount">{formatGen(e.amount)} GEN</span>
                     </div>
                   </div>
                 ))}
@@ -395,29 +395,29 @@ export default function App() {
 
             {/* Selected Escrow Workspace */}
             {activeEscrow && (
-              <div className="mt-5 border-t border-[rgba(255,123,0,0.15)] pt-5 flex flex-col gap-4">
+              <div className="workspace-divider">
                 
                 {/* Details Banner */}
-                <div className="flex justify-between items-center text-xs">
+                <div className="workspace-banner">
                   <div>
-                    <h3 className="font-header text-xs text-white uppercase">Inspection workspace: ID #{activeEscrow.id}</h3>
-                    <span className="text-[9px] text-[var(--text-muted)] font-mono block mt-0.5">Seller Address: {activeEscrow.seller}</span>
+                    <h3 className="workspace-title">Inspection workspace: ID #{activeEscrow.id}</h3>
+                    <span className="workspace-seller">Seller Address: {activeEscrow.seller}</span>
                   </div>
-                  <div className="text-right">
-                    <span className="text-[9px] text-[var(--text-muted)] block font-mono">Vault Payout</span>
-                    <span className="font-header text-sm text-[var(--accent-orange)] font-bold">{formatGen(activeEscrow.amount)} GEN</span>
+                  <div className="workspace-payout-box">
+                    <span className="workspace-payout-label">Vault Payout</span>
+                    <span className="workspace-payout-value">{formatGen(activeEscrow.amount)} GEN</span>
                   </div>
                 </div>
 
                 {/* Dispute Trigger & Forensics form */}
                 {activeEscrow.status === 'ACTIVE' && (
-                  <div className="bg-[#121217] border border-[rgba(255,123,0,0.1)] p-4 rounded-sm">
-                    <h4 className="text-xs text-[var(--accent-orange)] uppercase font-bold mb-3 flex items-center gap-1.5">
+                  <div className="dispute-form-panel">
+                    <h4 className="dispute-form-title">
                       <ShieldAlert size={14} /> Open Dispute / Submit Forensic URLs
                     </h4>
                     
-                    <form onSubmit={handleOpenDispute} className="flex flex-col gap-3">
-                      <div>
+                    <form onSubmit={handleOpenDispute} className="panel-form">
+                      <div className="form-group">
                         <label>Store URL (Expectation product claims)</label>
                         <input 
                           type="url" 
@@ -428,7 +428,7 @@ export default function App() {
                         />
                       </div>
                       
-                      <div>
+                      <div className="form-group">
                         <label>Review URL (Reality product complaints)</label>
                         <input 
                           type="url" 
@@ -439,11 +439,11 @@ export default function App() {
                         />
                       </div>
 
-                      <div className="flex gap-3 mt-1.5">
+                      <div className="dispute-btn-group">
                         <button 
                           type="submit" 
                           disabled={loading || address !== activeEscrow.buyer.toLowerCase()}
-                          className="btn-cyber-danger flex-grow py-2 text-xs"
+                          className="btn-cyber-danger"
                           title={address !== activeEscrow.buyer ? "Only designated buyer can open dispute" : ""}
                         >
                           Trigger AI Forensic Scan
@@ -453,7 +453,7 @@ export default function App() {
                           type="button"
                           onClick={() => handleReleaseEscrow(activeEscrow.id)}
                           disabled={loading || address !== activeEscrow.buyer.toLowerCase()}
-                          className="btn-cyber-secondary py-2 px-4 text-xs font-bold"
+                          className="btn-cyber-secondary"
                           title="Buyer approves product, releases payments to seller"
                         >
                           Release Payout
@@ -461,7 +461,7 @@ export default function App() {
                       </div>
                       
                       {address !== activeEscrow.buyer.toLowerCase() && (
-                        <p className="text-[9px] text-[var(--accent-yellow)] flex items-center gap-1">
+                        <p className="dispute-warning-text">
                           <AlertTriangle size={10} /> Authorized address is not the escrow buyer ({truncateAddr(activeEscrow.buyer)})
                         </p>
                       )}
@@ -471,21 +471,21 @@ export default function App() {
 
                 {/* Dispute Evaluation / Pending consensus */}
                 {activeEscrow.status === 'DISPUTED' && (
-                  <div className="bg-[#121217] border border-[var(--accent-orange)] p-4 rounded-sm flex flex-col items-center gap-3 text-center relative overflow-hidden">
+                  <div className="dispute-loader-panel">
                     <div className="hex-loader"></div>
-                    <div className="z-10">
-                      <h4 className="text-xs font-bold text-white uppercase tracking-wider">AI Forensic Consensus in Progress</h4>
-                      <p className="text-[10px] text-[var(--text-muted)] mt-1">
+                    <div style={{ zIndex: 10 }}>
+                      <h4 className="dispute-loader-title">AI Forensic Consensus in Progress</h4>
+                      <p className="dispute-loader-desc">
                         Consensus nodes are rendering store expectation URLs and reality review URLs, executing LLM evaluation.
                       </p>
-                      <div className="flex justify-center gap-4 mt-2 font-mono text-[9px] text-[var(--accent-orange)]">
+                      <div className="dispute-loader-links">
                         {activeEscrow.store_url && (
-                          <a href={activeEscrow.store_url} target="_blank" rel="noreferrer" className="hover:underline flex items-center gap-1">
+                          <a href={activeEscrow.store_url} target="_blank" rel="noreferrer" className="dispute-loader-link">
                             Store Page <ExternalLink size={8} />
                           </a>
                         )}
                         {activeEscrow.review_url && (
-                          <a href={activeEscrow.review_url} target="_blank" rel="noreferrer" className="hover:underline flex items-center gap-1">
+                          <a href={activeEscrow.review_url} target="_blank" rel="noreferrer" className="dispute-loader-link">
                             Review page <ExternalLink size={8} />
                           </a>
                         )}
@@ -496,7 +496,7 @@ export default function App() {
 
                 {/* Completed Scan Report */}
                 {(activeEscrow.status === 'REFUNDED' || activeEscrow.status === 'RELEASED' || activeEscrow.status === 'FAILED') && (
-                  <div className="flex flex-col gap-4 mt-1">
+                  <div className="dispute-report-wrapper">
                     
                     {/* Visual Comparison Split Screen */}
                     <div className="split-viewer">
@@ -513,15 +513,15 @@ export default function App() {
 
                         <div className="pane-title">
                           <span>[ EXPECTATION STORE ]</span>
-                          <Eye size={12} className="text-[var(--text-muted)]" />
+                          <Eye size={12} className="header-logo-icon" />
                         </div>
-                        <div className="text-[10px] text-[var(--text-muted)] font-mono max-h-[140px] overflow-y-auto pr-1">
-                          <p className="text-[var(--accent-yellow)] mb-2 font-bold truncate">URL: {activeEscrow.store_url}</p>
-                          <p className="italic">
+                        <div className="viewer-pane-text">
+                          <p className="viewer-pane-meta">URL: {activeEscrow.store_url}</p>
+                          <p>
                             "Analyzing product landing page, checking product descriptions, materials claims, and storefront legitimacy benchmarks..."
                           </p>
                           {activeEscrow.status === 'REFUNDED' && (
-                            <p className="mt-3 text-[var(--scam-red)] font-bold">
+                            <p className="viewer-pane-alert scam">
                               {activeEscrow.store_url.includes('404') 
                                 ? '🚩 SITE SHUTDOWN / EXIT RUG: STORE DELETED (404 ERROR DETECTED)' 
                                 : '🚩 SPECIFICATION MISREPRESENTATION FLAGGED'}
@@ -542,15 +542,15 @@ export default function App() {
 
                         <div className="pane-title">
                           <span>[ REALITY REVIEW ]</span>
-                          <Search size={12} className="text-[var(--text-muted)]" />
+                          <Search size={12} className="header-logo-icon" />
                         </div>
-                        <div className="text-[10px] text-[var(--text-muted)] font-mono max-h-[140px] overflow-y-auto pr-1">
-                          <p className="text-[var(--accent-yellow)] mb-2 font-bold truncate">URL: {activeEscrow.review_url}</p>
-                          <p className="italic">
+                        <div className="viewer-pane-text">
+                          <p className="viewer-pane-meta">URL: {activeEscrow.review_url}</p>
+                          <p>
                             "Scraped complaints data, Reddit/forum threads, checking received goods photos documentation references..."
                           </p>
                           {activeEscrow.status === 'REFUNDED' && (
-                            <p className="mt-3 text-[var(--scam-red)] font-bold">
+                            <p className="viewer-pane-alert scam">
                               🚩 EVIDENCE CORROBORATED: Buyer received item differing drastically from expectation or no delivery.
                             </p>
                           )}
@@ -567,10 +567,10 @@ export default function App() {
                     </div>
 
                     {/* Bullshit Meter & Diagnostic report */}
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+                    <div className="metrics-section">
                       
                       {/* Bullshit Meter */}
-                      <div className="md:col-span-1 bullshit-meter-container">
+                      <div className="bullshit-meter-container">
                         <div 
                           className="gauge-wrapper" 
                           style={{ '--score-val': activeEscrow.discrepancy_score }}
@@ -584,16 +584,16 @@ export default function App() {
                         </div>
                       </div>
 
-                      {/* Diagnostic Log */}
-                      <div className="md:col-span-2 cyber-panel p-4 bg-[#050508] border-black">
-                        <div className="flex justify-between items-center mb-1.5">
-                          <span className="text-[10px] text-[var(--accent-orange)] font-bold uppercase tracking-widest flex items-center gap-1.5">
+                      {/* Diagnostic Report */}
+                      <div className="report-panel">
+                        <div className="report-header">
+                          <span className="report-title">
                             <Terminal size={12} /> Forensic Diagnostic Report
                           </span>
-                          <span className="text-[9px] text-[var(--text-muted)] font-mono">Consensus Nodes: 100% AGREE</span>
+                          <span className="report-meta">Consensus Nodes: 100% AGREE</span>
                         </div>
-                        <div className="text-[11px] font-mono text-[var(--text-muted)] max-h-[80px] overflow-y-auto leading-relaxed">
-                          <p className="text-white whitespace-pre-wrap">{typedAnalysis || activeEscrow.qa_analysis}</p>
+                        <div className="report-text">
+                          <p>{typedAnalysis || activeEscrow.qa_analysis}</p>
                         </div>
                       </div>
 
@@ -604,12 +604,12 @@ export default function App() {
             )}
           </div>
 
-          {/* Audit Logs terminal */}
-          <div className="cyber-panel p-4 bg-[#050508] border-black flex flex-col font-mono text-[10px] max-h-[140px]">
-            <h3 className="text-[11px] text-[var(--accent-orange)] border-b border-[rgba(255,123,0,0.1)] pb-1.5 mb-2 uppercase font-bold tracking-widest flex items-center gap-1.5">
+          {/* Logs terminal */}
+          <div className="terminal-panel">
+            <h3 className="terminal-header">
               <Activity size={12} /> Core Scanner Logs
             </h3>
-            <div className="flex-grow overflow-y-auto flex flex-col-reverse gap-1 pr-1">
+            <div className="terminal-body">
               {consoleLogs.map((log, idx) => (
                 <div key={idx} className="terminal-line">
                   <span className="terminal-time">[{log.time}]</span>
@@ -621,9 +621,8 @@ export default function App() {
         </section>
       </main>
 
-      {/* Footer */}
-      <footer className="border-t border-[rgba(255,123,0,0.1)] bg-[#050508] py-4 text-center mt-auto text-[10px] text-[var(--text-muted)]">
-        <p className="font-mono">RealityCheck Escrow • GenLayer Studios Decentralized Application Integration</p>
+      <footer className="app-footer">
+        <p>RealityCheck Escrow • GenLayer Studios Decentralized Application Integration</p>
       </footer>
     </div>
   );
